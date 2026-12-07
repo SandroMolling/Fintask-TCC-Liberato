@@ -1,11 +1,16 @@
 import { Tarefa, Transacao } from "./types"
 
 /**
- * Endereço da API Spring Boot. Por padrão, a mesma máquina que serve o site,
- * na porta 8080. Para apontar para outro servidor, defina VITE_API_URL no
- * arquivo .env (ex.: VITE_API_URL=https://minha-api.exemplo.com).
+ * Endereço da API Spring Boot.
+ *
+ * No computador de desenvolvimento (localhost ou um endereço IP da rede), usa
+ * a mesma máquina que serve o site, na porta 8080. No site publicado, usa a
+ * API hospedada. VITE_API_URL, se definida, tem prioridade sobre os dois.
  */
-const API_URL = import.meta.env.VITE_API_URL ?? `http://${window.location.hostname}:8080`
+const API_PUBLICADA = "https://fintask-api.onrender.com"
+const maquina = window.location.hostname
+const emDesenvolvimento = maquina === "localhost" || /^[\d.]+$/.test(maquina)
+const API_URL = import.meta.env.VITE_API_URL ?? (emDesenvolvimento ? `http://${maquina}:8080` : API_PUBLICADA)
 
 /** Erro de uma chamada à API. status 0 significa que não houve conexão. */
 export class ErroApi extends Error {
