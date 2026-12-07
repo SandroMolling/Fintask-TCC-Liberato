@@ -1,0 +1,407 @@
+/* Base do site: cores, tipografia e componentes usados em todas as páginas. */
+
+:root {
+    --azul: #2563eb;
+    --azul-escuro: #1d4ed8;
+    --azul-claro: #eff4ff;
+    --tinta: #0f172a;
+    --texto: #334155;
+    --suave: #64748b;
+    --borda: #e2e8f0;
+    --fundo: #f8fafc;
+    --branco: #ffffff;
+    --verde: #15803d;
+    --verde-claro: #ecfdf3;
+    --vermelho: #dc2626;
+    --vermelho-claro: #fef2f2;
+    --ambar: #b45309;
+    --ambar-claro: #fffbeb;
+
+    --laranja: #c2410c;
+    --laranja-claro: #fff1e6;
+    --roxo: #7c3aed;
+    --roxo-claro: #f3effe;
+    --amarelo: #a16207;
+    --amarelo-claro: #fef6d8;
+
+    /* Cores das séries dos gráficos (par validado para daltonismo). */
+    --serie-receitas: #16a34a;
+    --serie-despesas: #b91c1c;
+
+    --raio: 10px;
+    --raio-grande: 14px;
+    --sombra: 0 1px 2px rgb(15 23 42 / 0.05);
+    --sombra-alta: 0 20px 50px rgb(15 23 42 / 0.18);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--branco);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--tinta);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+a {
+    color: var(--azul);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+}
+
+.numero {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- Botões */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: var(--raio);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.botao:hover {
+    text-decoration: none;
+}
+
+.botao:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.botao-primario {
+    background: var(--azul);
+    color: var(--branco);
+}
+
+.botao-primario:hover:not(:disabled) {
+    background: var(--azul-escuro);
+}
+
+.botao-secundario {
+    background: var(--branco);
+    border-color: var(--borda);
+    color: var(--tinta);
+}
+
+.botao-secundario:hover:not(:disabled) {
+    background: var(--fundo);
+    border-color: #cbd5e1;
+}
+
+/* Botão na cor da página (verde em receitas, vermelho em despesas). */
+.botao-destaque {
+    background: var(--destaque, var(--azul));
+    color: var(--branco);
+}
+
+.botao-destaque:hover:not(:disabled) {
+    filter: brightness(0.92);
+}
+
+.botao-perigo {
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+.botao-perigo:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.botao-grande {
+    height: 48px;
+    padding: 0 22px;
+    font-size: 15px;
+}
+
+.botao-largo {
+    width: 100%;
+}
+
+.botao-icone {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--suave);
+}
+
+.botao-icone:hover {
+    background: var(--fundo);
+    color: var(--tinta);
+}
+
+.botao-icone.perigo:hover {
+    background: var(--vermelho-claro);
+    color: var(--vermelho);
+}
+
+/* ---------------------------------------------------------------- Formulários */
+
+.campo {
+    display: grid;
+    gap: 6px;
+}
+
+.campo > span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tinta);
+}
+
+.entrada {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--raio);
+    background: var(--branco);
+    color: var(--tinta);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.entrada::placeholder {
+    color: #94a3b8;
+}
+
+.entrada:focus {
+    outline: none;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgb(37 99 235 / 0.15);
+}
+
+.erro-formulario {
+    padding: 10px 12px;
+    border-radius: var(--raio);
+    background: var(--vermelho-claro);
+    color: #991b1b;
+    font-size: 14px;
+}
+
+.aviso-espera {
+    padding: 10px 12px;
+    border-radius: var(--raio);
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 14px;
+}
+
+.segmentos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.segmentos button {
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: var(--branco);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto);
+}
+
+.segmentos button:hover {
+    border-color: #cbd5e1;
+}
+
+.segmentos button[aria-pressed="true"] {
+    border-color: var(--azul);
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- Etiquetas */
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: var(--texto);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.etiqueta.alta {
+    background: var(--vermelho-claro);
+    color: #b91c1c;
+}
+
+.etiqueta.media {
+    background: var(--ambar-claro);
+    color: var(--ambar);
+}
+
+.etiqueta.baixa {
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+/* Tons das etiquetas de categoria (as mesmas cores do aplicativo). */
+.etiqueta.tom-verde {
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.etiqueta.tom-vermelho {
+    background: var(--vermelho-claro);
+    color: #b91c1c;
+}
+
+.etiqueta.tom-azul {
+    background: var(--azul-claro);
+    color: var(--azul-escuro);
+}
+
+.etiqueta.tom-laranja {
+    background: var(--laranja-claro);
+    color: var(--laranja);
+}
+
+.etiqueta.tom-roxo {
+    background: var(--roxo-claro);
+    color: var(--roxo);
+}
+
+.etiqueta.tom-amarelo {
+    background: var(--amarelo-claro);
+    color: var(--amarelo);
+}
+
+.etiqueta.breve {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    color: var(--suave);
+}
+
+/* ---------------------------------------------------------------- Janela (modal) */
+
+.janela-fundo {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(15 23 42 / 0.45);
+    animation: aparecer 0.12s ease-out;
+}
+
+.janela {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: var(--raio-grande);
+    background: var(--branco);
+    box-shadow: var(--sombra-alta);
+}
+
+.janela.estreita {
+    max-width: 400px;
+}
+
+.janela-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 0 24px;
+}
+
+.janela-topo h2 {
+    font-size: 18px;
+}
+
+.janela-corpo {
+    display: grid;
+    gap: 16px;
+    padding: 18px 24px 24px;
+}
+
+.janela-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

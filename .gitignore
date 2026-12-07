@@ -1,0 +1,21 @@
+# Dependências e arquivos gerados
+node_modules/
+dist/
+target/
+.expo/
+
+# Senhas e configurações locais (nunca enviar)
+.env
+.env.*
+!.env.exemplo
+
+# Da pasta do relatório, só o PDF final vai para o repositório
+Relatorio Projeto/*
+!Relatorio Projeto/Relatório TCC.pdf
+
+# Arquivos temporários
+/package-lock.json
+.~lock.*
+.DS_Store
+.vscode/
+.idea/

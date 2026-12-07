@@ -1,0 +1,20 @@
+# Configuração do back-end no Render (https://render.com).
+# As três variáveis do banco são preenchidas no painel do Render, não aqui.
+services:
+  - type: web
+    name: fintask-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    region: virginia
+    healthCheckPath: /api/status
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
